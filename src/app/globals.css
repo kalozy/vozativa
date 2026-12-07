@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1d1a15;
+  --color-ink-2: #2a261f;
+  --color-ink-3: #3a342b;
+  --color-cream: #f6f3ed;
+  --color-paper: #fbfaf7;
+  --color-line: #e7e1d6;
+  --color-line-2: #efeae1;
+  --color-muted: #7a7264;
+  --color-subtle: #a59d8f;
+
+  --color-gold-50: #fbf6ec;
+  --color-gold-100: #f5ead3;
+  --color-gold-200: #ead4a6;
+  --color-gold-300: #e0bd78;
+  --color-gold-400: #d4a85a;
+  --color-gold-500: #c9963f;
+  --color-gold-600: #a97a2c;
+  --color-gold-700: #865f22;
+
+  --shadow-card: 0 1px 2px rgb(29 26 21 / 0.04), 0 1px 1px rgb(29 26 21 / 0.02);
+  --shadow-pop: 0 12px 32px -8px rgb(29 26 21 / 0.18), 0 2px 6px rgb(29 26 21 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-cream text-ink;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--color-gold-200);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .field {
+    @apply block w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink shadow-[0_1px_0_rgb(29_26_21/0.02)] outline-none transition placeholder:text-subtle focus:border-gold-400 focus:ring-4 focus:ring-gold-100 disabled:bg-paper disabled:text-muted;
+  }
+  select.field {
+    @apply appearance-none bg-no-repeat pr-9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237a7264' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.6rem center;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold text-muted;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop-in 0.18s ease-out;
+}
+.animate-fade {
+  animation: fade-in 0.15s ease-out;
+}
