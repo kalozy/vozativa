@@ -62,6 +62,8 @@ Uma meta conta os leads que chegaram à etapa de ganho dentro do período (filtr
 
 Para dar acesso à equipe: **Configurações → Equipe → Adicionar pessoa**.
 
+**Diagnóstico:** abra `https://SEU-DOMINIO/api/health`. A rota mostra quais variáveis existem (nunca os valores), qual delas está sendo usada e se o banco responde. O sistema aceita `DATABASE_URL`, `POSTGRES_URL`, `DATABASE_URL_UNPOOLED` (e variações com prefixo), na ordem que encontrar.
+
 ---
 
 ## Captação de leads
